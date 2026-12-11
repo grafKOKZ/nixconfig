@@ -7,8 +7,8 @@
     stateVersion = "26.05";
 
     file.".config/kitty/kitty.conf".source = ./fhd/kittyL/kitty.conf;
-    file.".config/hypr/hyprland.lua".source = ./fhd/hyprL/hyprland.lua;
-    file.".config/hypr/hyprpaper.conf".source = ./fhd/hyprL/hyprpaper.conf;
+    file.".config/hypr/hyprland.lua".source = ./fhd/hypr/hyprlandL.lua;
+    file.".config/hypr/hyprpaper.conf".source = ./fhd/hypr/hyprpaper.conf;
     file.".config/waybar/config.jsonc".source = ./fhd/waybarL/config.jsonc;
     file.".config/waybar/style.css".source = ./fhd/waybarL/style.css;
     file.".config/fastfetch/config.jsonc".source = ./fhd/fastfetchL/config.jsonc;

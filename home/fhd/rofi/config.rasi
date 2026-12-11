@@ -1,8 +1,8 @@
 configuration {
-  display-drun: "Applications:";
+  display-drun: "Apps";
   display-window: "Windows:";
   drun-display-format: "{icon} {name}";
-  font: "Iosevka Nerd Font Bold 11";
+  font: "Iosevka Nerd Font Bold 12";
   modi: "window,run,drun";
   show-icons: true;
   icon-theme: "elementary Xfce dark";
@@ -14,12 +14,12 @@ configuration {
   background-l2: #2c2c2c;
   background-l0: #121212;
   background-l1: #212121;
-  accent: #f44336;
+  accent: #BA68C8;
 
   txt: #fafafa;
-  txt-alt: #a0a0a0;
+  txt-alt: #727272;
 
-  background-color: @background-l1;
+  background-color: @background-l0;
 
   border: 0;
   margin: 0;
@@ -28,24 +28,21 @@ configuration {
 }
 
 window {
-  width: 35%;
-  padding: 18;
+  width: 30%;
+  //padding: 18;
   background-color: @background-l0;
-  //border-radius: 40;
+  border-radius: 0;
 }
 
 element {
-  padding: 12;
+  padding: 16;
   text-color: @txt-alt;
-  margin: 10;
-  //border-radius: 20;
+  background-color: @background-l0;
 }
 
 element selected {
   text-color: @txt;
-  margin: 10;
-  background-color: @background-l2;
-  //border-radius: 20;
+  background-color: @background-l0;
 }
 
 element-text {
@@ -56,29 +53,32 @@ element-text {
 
 element-icon {
   size: 30;
+  background-color: @background-l0;
 }
 
 element-icon selected {
   size: 30;
-  background-color: @background-l2;
+  background-color: @background-l0;
 }
 
 entry {
-  padding: 12;
-  text-color: @txt;
-  background-color: @background-l1;
+  padding: 16;
+  text-color: black;
+  background-color: @accent;
+  font: "Iosevka Nerd Font Bold 14";
 }
 
 inputbar {
   children: [prompt, entry];
-  margin: 0 0 18 0;
-  //border-radius: 20;
+  //margin: 0 0 18 0;
+  pading: 16;
+  margin: 8 8 0 8;
 }
 
 listview {
-  columns: 2;
-  lines: 7;
-  //border-radius: 20;
+  columns: 1;
+  lines: 6;
+  margin: 8;
 }
 
 mainbox {
@@ -88,7 +88,8 @@ mainbox {
 
 prompt {
   enabled: true;
-  padding: 12 0 0 12;
-  background-color: @background-l1;
-  text-color: @txt;
+  padding: 16 0 0 16;
+  background-color: @accent;
+  text-color: black;
+  font: "Iosevka Nerd Font Bold 14";
 }

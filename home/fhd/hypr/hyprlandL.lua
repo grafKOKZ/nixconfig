@@ -1,0 +1,6 @@
+require("~/nixconfig/home/fhd/hypr/modules/appearance")                  
+require("~/nixconfig/home/fhd/hypr/modules/extras")                        
+require("~/nixconfig/home/fhd/hypr/modules/keybinds")                     
+require("~/nixconfig/home/fhd/hypr/modules/monitorEtc_laptop")            
+require("~/nixconfig/home/fhd/hypr/modules/windowRules")
+require("~/nixconfig/home/fhd/hypr/modules/Input_Env")

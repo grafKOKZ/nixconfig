@@ -300,6 +300,11 @@ local suppressMaximizeRule = hl.window_rule({
 })
 -- suppressMaximizeRule:set_enabled(false)
 
+--persistent workspaces
+for i = 1, 9 do
+hl.workspace_rule({ workspace = i , persistent= true })
+end
+
 hl.window_rule({
     -- Fix some dragging issues with XWayland
     name  = "fix-xwayland-drags",

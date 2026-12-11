@@ -5,6 +5,8 @@
     libnotify
     kitty
     kid3
+    libheif
+    rustc
     audacity
     libreoffice
     vlc

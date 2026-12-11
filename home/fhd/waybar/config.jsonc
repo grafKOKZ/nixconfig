@@ -1,30 +1,47 @@
 {
     "layer": "top",
-    "position": "bottom",
+    "position": "top",
 //    "margin-top": 6,
 //    "width": 1908,
     "modules-right": [ 
+        "bluetooth",
+        "pulseaudio",
         "clock"
     ],
-    "modules-center": [  ],
-    "modules-left": [
-        "group/worksp"
-    ],
+    "modules-center": [ ],
+    "modules-left": [ "custom/launcher","hyprland/workspaces" ],
     "group/worksp":{
         "orientation": "horizontal",
-        "modules":["hyprland/workspaces"]
+        "modules":["ext/workspaces"]
     },
     "hyprland/window": {
         "max-length": 50
     },
     "clock": {
         "format": "{:%d %B %H:%M}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "tooltip": "false",
+        //"tooltip-format": "<tt><small>{calendar}</small></tt>",
         "on-click": "swaync-client -t",
         "on-double-click-right": "shutdown now"
     },
+    "ext/workspaces": {
+	    "format": "{id}",
+	    "on-click": "activate",
+	    "format-icons": {
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "󰈹",
+            "5": "",
+            "6": "",
+            "7": "󰕼",
+            "8": "",
+            "9": ""
+	    },
+        "sort-by-id": true
+    },
     "hyprland/workspaces": {
-        "format": "{icon}",
+        "format": "{id}",
         "format-icons": {
             "1": "",
             "2": "",
@@ -43,28 +60,29 @@
             "4": [],
             "5": [],
             "6": [],
-            "7": [],
-            "8": [],
-            "9": []
-        }
+            "7": []
+        },
+        "on-click": "activate"
     }, 
     "bluetooth": {
         "format": "󰂲",
         "format-disabled": "󰂲 off",
         "format-connected": "",
-        "tooltip-format": "{controller_alias}\t{controller_address}",
-        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip": "false",
+        //"tooltip-format": "{controller_alias}\t{controller_address}",
+        //"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        //"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
         "on-click": "exec blueman-manager"
     },
     "pulseaudio": {
-        "format": "{icon} {volume}%",
+        "format": "{icon}  {volume}%",
         "format-muted": "",
         "format-icons": {
             "default": ["",""]
         },
         "scroll-step": 1,
         "ignored-sinks": ["Easy Effects Sink"],
+        "tooltip": "false",
         "on-click": "pavucontrol"
     },
     "custom/notifications": {
@@ -77,8 +95,9 @@
         "on-double-click-right": "reboot"
     }, 
 
-    "custom/seperator": {
-        "format": "|"
+    "custom/launcher": {
+        "format": "",
+        "on-click": "rofi -show drun"
     },
     "custom/nixos": {
         "format": "",
