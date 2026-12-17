@@ -10,6 +10,7 @@
     ./modules/deUtils.nix
     ./modules/driversAMD.nix
     ./modules/hostnameD.nix
+    ./modules/ki-lokal.nix
   ];
   system.stateVersion = "26.05";
 }

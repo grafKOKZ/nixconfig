@@ -110,8 +110,8 @@
     "battery": {
         "bat" : "BAT0",
         "interval": 5,
-        "format": " battery: {capacity}%",
-        "format-charging": "󱐋  battery: {capacity}%"
+        "format": "  battery: {capacity}%",
+        "format-charging": "󱐋   battery: {capacity}%"
     },
     "memory": {
         "interval": 30,

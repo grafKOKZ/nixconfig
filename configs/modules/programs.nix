@@ -3,6 +3,7 @@
 {
   environment.systemPackages = with pkgs; [
     libnotify
+    htop
     kitty
     kid3
     libheif
