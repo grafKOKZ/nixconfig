@@ -20,6 +20,7 @@
     nerd-fonts.jetbrains-mono
     jetbrains-mono
     nerd-fonts.iosevka
+    dejavu_fonts
   ];
   programs.firefox.enable = true;
   programs.localsend.enable = true;

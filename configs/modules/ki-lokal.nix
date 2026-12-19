@@ -11,6 +11,9 @@
   # GPU-Grundlage: amdgpu-Kernelmodul (im Standardkernel enthalten) + Firmware + Mesa-Stack.
   # Falls diese beiden Optionen in der configuration.nix bereits gesetzt sind:
   # die beiden Zeilen hier entfernen (jede Option darf nur einmal gesetzt werden).
+  systemd.services.open-webui.serviceConfig.ReadWritePaths = [
+    "/var/lib/open-webui-pdfs"
+  ];
 
   # ------------------------------ OLLAMA ------------------------------
   services.ollama = {
@@ -23,7 +26,6 @@
 
     # Qwen3 14B wird beim Dienststart im Hintergrund geladen
     # (systemd-Unit ollama-model-loader.service, ollama pull, ~9,3 GB).
-    loadModels = [ "qwen3.8:27b" "gpt-oss:20b" ];
 
     environmentVariables = {
       # Ollama-Default wäre 4096; 16384 passt komfortabel in 16 GB VRAM.
@@ -46,7 +48,16 @@
     host = "127.0.0.1";
     port = 8080;
 
+    package = pkgs.open-webui.overridePythonAttrs (old: {
+      dependencies = old.dependencies ++ [
+        pkgs.python314Packages.fpdf2
+      ];
+    });
+
     environment = {
+
+      PDF_FONT_PATH =
+      "${pkgs.dejavu_fonts}/share/fonts/truetype/DejaVuSans.ttf";
       # Datenschutz-Defaults des NixOS-Moduls explizit erhalten,
       # da das environment-Attribut den Modul-Default ERSETZT:
       SCARF_NO_ANALYTICS = "True";
